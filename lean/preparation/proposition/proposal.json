@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every finite associative ring $R$ with identity",
+      "id": "finite-unital-ring",
+      "lean_fragment": "∀ (R : Type) [Ring R] [Fintype R],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The structure graph has vertex set $R\\times R$ and the directed edge $(a,b)\\to(a+b,ab)$ for every $a,b\\in R$, including loops.",
+      "id": "directed-successor",
+      "lean_fragment": "let step : R × R → R × R := fun v => (v.1 + v.2, v.1 * v.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Weakly connected components are the connected components obtained by ignoring the direction of the edges.",
+      "id": "weak-components",
+      "lean_fragment": "let components := Quot (fun u v : R × R => step u = v ∨ step v = u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every finite associative ring $R$ with identity, $c(R)=|R|$ if and only if $R$ is isomorphic as a ring to a finite direct sum whose summands are each isomorphic to one of $\\mathbb{Z}/2\\mathbb{Z}$, $\\mathbb{Z}/3\\mathbb{Z}$, $\\mathbb{Z}/7\\mathbb{Z}$, or the four-element field $\\mathrm{GF}(4)$.",
+      "id": "component-count-iff",
+      "lean_fragment": "Nat.card components = Fintype.card R ↔\n      ∃ (nTwo nThree nSeven nFour : ℕ), Nonempty\n        (R ≃+* ((Fin nTwo → ZMod 2) × (Fin nThree → ZMod 3) ×\n          (Fin nSeven → ZMod 7) × (Fin nFour → GaloisField 2 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$R$ is isomorphic as a ring to a finite direct sum whose summands are each isomorphic to one of $\\mathbb{Z}/2\\mathbb{Z}$, $\\mathbb{Z}/3\\mathbb{Z}$, $\\mathbb{Z}/7\\mathbb{Z}$, or the four-element field $\\mathrm{GF}(4)$.",
+      "id": "finite-factor-decomposition",
+      "lean_fragment": "∃ (nTwo nThree nSeven nFour : ℕ), Nonempty\n        (R ≃+* ((Fin nTwo → ZMod 2) × (Fin nThree → ZMod 3) ×\n          (Fin nSeven → ZMod 7) × (Fin nFour → GaloisField 2 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Finite direct sums have componentwise operations and may have repeated isomorphic summands. The empty direct sum gives the one-element ring.",
+      "id": "empty-and-repeated-factors",
+      "lean_fragment": "∃ (nTwo nThree nSeven nFour : ℕ), Nonempty\n        (R ≃+* ((Fin nTwo → ZMod 2) × (Fin nThree → ZMod 3) ×\n          (Fin nSeven → ZMod 7) × (Fin nFour → GaloisField 2 2)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c57a9563e4756c264a22af7c40bffb58f5ee805e",
+  "reading": {
+    "en": {
+      "contribution": "The formal target preserves the full classification of finite associative rings with identity. It connects the number of weak components to a decomposition into the three specified prime residue rings and the field of order four.",
+      "credit": "Andrey M. Chernev and Nikolay A. Chernev posed this classification and established the direction from the specified direct sums to the minimum component count. They credit A. Lipkovski with introducing the structure graph.",
+      "motivation": "Every element of a finite ring supplies a distinct fixed vertex in its structure graph. Each fixed vertex is the cycle of a separate weak component. The authors ask exactly when these components account for the entire graph.",
+      "statement": "Let $c(R)$ be the number of weakly connected components of the structure graph of $R$. The conjecture asserts that for every finite associative ring $R$ with identity, $c(R)=|R|$ if and only if $R$ is isomorphic as a ring to a finite direct sum whose summands are each isomorphic to one of $\\mathbb{Z}/2\\mathbb{Z}$, $\\mathbb{Z}/3\\mathbb{Z}$, $\\mathbb{Z}/7\\mathbb{Z}$, or the four-element field $\\mathrm{GF}(4)$.",
+      "title": "Classification of finite rings whose structure graphs have the fewest weak components"
+    },
+    "zh": {
+      "contribution": "形式化保留了对所有有单位元的有限结合环的双向分类，将弱连通分支数达到下界与分解成指定的三个素数模剩余类环及四元域联系起来。",
+      "credit": "Andrey M. Chernev 与 Nikolay A. Chernev 提出此分类猜想，并给出了指定直和达到分支数下界的方向。论文将结构图概念归功于 A. Lipkovski。",
+      "motivation": "有限环的每个元素都给出结构图的一个不同不动顶点，各不动顶点分属不同的弱连通分支。作者询问在什么情况下这些分支恰好穷尽整张图。",
+      "statement": "记 $c(R)$ 为环 $R$ 的结构图的弱连通分支数。猜想断言，对每个有单位元的有限结合环 $R$，等式 $c(R)=|R|$ 成立，当且仅当 $R$ 作为环同构于一个有限直和，且每个直和项都同构于 $\\mathbb{Z}/2\\mathbb{Z}$、$\\mathbb{Z}/3\\mathbb{Z}$、$\\mathbb{Z}/7\\mathbb{Z}$ 或四元域 $\\mathrm{GF}(4)$ 中的一个。",
+      "title": "结构图达到最少弱连通分支数的有限环分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083302-CC1E-MinimalWeakComponentsOfFiniteRingStructureGraphs",
+  "review_scope": {
+    "boundary_cases": "Graph loops are retained. Each factor multiplicity may vanish, and the all-zero choice gives the one-element ring. Finite direct sums and finite products give the same ring with componentwise operations.",
+    "correspondence": {
+      "conclusion": "The graph has as many weak components as there are ring elements exactly when the ring is isomorphic to a finite direct sum of the three named residue rings and the field of order four, allowing repeated factors.",
+      "correspondence": "The ring and finiteness typeclasses specify the domain. The quotient by generated adjacency supplies the weak components. The equivalence and ring isomorphism to four groups of finite factors give the same two implications as the source.",
+      "definitions": "Use Definition Three dot One for the directed successor and the preliminary section for weak connectivity. Count the equivalence classes generated by the edges and their reversals.",
+      "hypotheses": "The universal domain consists of finite associative rings with identity, as stated in the abstract and conclusion. No restriction to commutative rings or fields is imposed.",
+      "reviewer": "site-review-vmUxvRXleWZ-JuufeU80p10EW79qsVbOcWWJRDaHMyk",
+      "scope": "This is the full Hypothesis Four dot Two. Hypotheses Five dot Five and Six dot One concern separate field stages of its proof.",
+      "source_statement": "The opening question of Section Four is made precise by Hypothesis Four dot Two on page five of the first version of Chernev and Chernev’s paper."
+    },
+    "dependencies": "The formal statement uses Mathlib ring operations, quotient and finite cardinality, residue rings, a Galois field, and ring isomorphisms. The proof reductions and the extension-field result are background to the source correspondence.",
+    "domains": "The graph has ordered pairs of ring elements as vertices and the quotient counts components of this finite vertex type. Four natural numbers index the four families of direct summands.",
+    "nonvacuity": "If a successor fixes a vertex, its second coordinate is zero by addition cancellation. Each such vertex gives one distinct weak component, and the finite functional graph may have additional cycles. Equality is attained by the listed rings.",
+    "preparer": "site-publication-c57a9563e4756c264a22af7c40bffb58f5ee805e",
+    "reviewer": "site-review-vmUxvRXleWZ-JuufeU80p10EW79qsVbOcWWJRDaHMyk",
+    "source_sha256": "1de4e77e6e0c91ec1c5ddcc9dd90905e23891f0d57c2fbc6a6ee898a7314c9b4",
+    "target_digest": "480a2e0744bd4b719e35cc7169ddc40da07ec75abff87daabf6b1cf13b36504e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey M. Chernev",
+      "Nikolay A. Chernev"
+    ],
+    "locator": "Section Four, Hypothesis Four dot Two, printed and PDF page five.",
+    "path": "README.md",
+    "prior_credit": "Andrey M. Chernev and Nikolay A. Chernev posed the classification. Their paper credits A. Lipkovski with introducing the structure graph and shows that the listed rings and their finite direct sums attain the lower bound.",
+    "revision": "c57a9563e4756c264a22af7c40bffb58f5ee805e",
+    "sha256": "1de4e77e6e0c91ec1c5ddcc9dd90905e23891f0d57c2fbc6a6ee898a7314c9b4"
+  },
+  "source_digest": "1de4e77e6e0c91ec1c5ddcc9dd90905e23891f0d57c2fbc6a6ee898a7314c9b4",
+  "sources": {
+    "README.md": {
+      "sha256": "1de4e77e6e0c91ec1c5ddcc9dd90905e23891f0d57c2fbc6a6ee898a7314c9b4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [Ring R] [Fintype R],\n    letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩\n    let step : R × R → R × R := fun v => (v.1 + v.2, v.1 * v.2)\n    let components := Quot (fun u v : R × R => step u = v ∨ step v = u)\n    Nat.card components = Fintype.card R ↔\n      ∃ (nTwo nThree nSeven nFour : ℕ), Nonempty\n        (R ≃+* ((Fin nTwo → ZMod 2) × (Fin nThree → ZMod 3) ×\n          (Fin nSeven → ZMod 7) × (Fin nFour → GaloisField 2 2)))\n",
+    "state": "preparing",
+    "target_digest": "480a2e0744bd4b719e35cc7169ddc40da07ec75abff87daabf6b1cf13b36504e"
+  },
+  "target_id": "proposition"
+}
