@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083302-CC1E-MinimalWeakComponentsOfFiniteRingStructureGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $c(R)$ be the number of weakly connected components of the structure graph of $R$. The conjecture asserts that for every finite associative ring $R$ with identity, $c(R)=|R|$ if and only if $R$ is isomorphic as a ring to a finite direct sum whose summands are each isomorphic to one of $\\mathbb{Z}/2\\mathbb{Z}$, $\\mathbb{Z}/3\\mathbb{Z}$, $\\mathbb{Z}/7\\mathbb{Z}$, or the four-element field $\\mathrm{GF}(4)$.",
+          "title": "Classification of finite rings whose structure graphs have the fewest weak components",
+          "value": "Classifies every finite associative ring whose structure graph attains the lower bound on the number of weakly connected components."
+        },
+        "zh": {
+          "statement": "记 $c(R)$ 为环 $R$ 的结构图的弱连通分支数。猜想断言，对每个有单位元的有限结合环 $R$，等式 $c(R)=|R|$ 成立，当且仅当 $R$ 作为环同构于一个有限直和，且每个直和项都同构于 $\\mathbb{Z}/2\\mathbb{Z}$、$\\mathbb{Z}/3\\mathbb{Z}$、$\\mathbb{Z}/7\\mathbb{Z}$ 或四元域 $\\mathrm{GF}(4)$ 中的一个。",
+          "title": "结构图达到最少弱连通分支数的有限环分类",
+          "value": "刻画所有结构图的弱连通分支数达到下界的有限结合环。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrey M. Chernev",
+          "Nikolay A. Chernev"
+        ],
+        "locator": "Section Four, Hypothesis Four dot Two, printed and PDF page five.",
+        "path": "README.md",
+        "prior_credit": "Andrey M. Chernev and Nikolay A. Chernev posed the classification. Their paper credits A. Lipkovski with introducing the structure graph and shows that the listed rings and their finite direct sums attain the lower bound.",
+        "revision": "c57a9563e4756c264a22af7c40bffb58f5ee805e",
+        "sha256": "1de4e77e6e0c91ec1c5ddcc9dd90905e23891f0d57c2fbc6a6ee898a7314c9b4"
+      },
+      "state": "preparing",
+      "target_digest": "480a2e0744bd4b719e35cc7169ddc40da07ec75abff87daabf6b1cf13b36504e"
+    }
+  }
 }
